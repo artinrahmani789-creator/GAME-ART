@@ -277,6 +277,117 @@ function startRace(){
         "font-family:Tahoma;text-decoration:none;";
       menu.appendChild(game);
     }
+<style>
+#ludo{
+display:none;
+background:#10243b;
+border:2px solid #38bdf8;
+border-radius:17px;
+padding:15px;
+margin:15px 0;
+text-align:center;
+color:white;
+}
+#ludo.active{display:block}
+#ludoBoard{
+display:grid;
+grid-template-columns:repeat(11,1fr);
+gap:3px;
+max-width:400px;
+margin:auto;
+}
+.ludoCell{
+aspect-ratio:1;
+background:#dcecff;
+border-radius:4px;
+display:grid;
+place-items:center;
+font-size:20px;
+}
+</style>
+
+<div class="game">
+🎲
+<h3>منچ چهار نفره</h3>
+<button onclick="startLudo()">شروع منچ</button>
+</div>
+
+<section id="ludo">
+<h2>🎲 منچ GAME ART</h2>
+<p id="ludoStatus">نوبت توست!</p>
+<div id="ludoBoard"></div>
+<p id="ludoDice">تاس: -</p>
+<button onclick="rollLudo()">انداختن تاس</button>
+</section>
+
+<script>
+let players=[
+ {name:"تو",pos:0,emoji:"🔴"},
+ {name:"ربات آبی",pos:0,emoji:"🔵"},
+ {name:"ربات سبز",pos:0,emoji:"🟢"},
+ {name:"ربات زرد",pos:0,emoji:"🟡"}
+];
+
+let turn=0;
+
+function startLudo(){
+ document.getElementById("ludo").classList.add("active");
+ turn=0;
+ players.forEach(p=>p.pos=0);
+ drawLudo();
+ updateLudo();
+}
+
+function drawLudo(){
+ let board=document.getElementById("ludoBoard");
+ board.innerHTML="";
+ for(let i=0;i<121;i++){
+  let cell=document.createElement("div");
+  cell.className="ludoCell";
+  let x=i%11,y=Math.floor(i/11);
+  if(x<3&&y<3)cell.style.background="#ff7777";
+  if(x>7&&y<3)cell.style.background="#64b5ff";
+  if(x<3&&y>7)cell.style.background="#75dc9a";
+  if(x>7&&y>7)cell.style.background="#ffe17a";
+  board.appendChild(cell);
+ }
+ players.forEach((p,i)=>{
+  let index=[0,10,110,120][i];
+  board.children[index].textContent=p.emoji;
+ });
+}
+
+function updateLudo(){
+ document.getElementById("ludoStatus").textContent=
+ "نوبت "+players[turn].name;
+}
+
+function rollLudo(){
+ if(turn!==0)return;
+ let dice=Math.floor(Math.random()*6)+1;
+ moveLudo(dice);
+}
+
+function moveLudo(dice){
+ document.getElementById("ludoDice").textContent="🎲 تاس: "+dice;
+ players[turn].pos+=dice;
+ if(players[turn].pos>=30){
+  document.getElementById("ludoStatus").textContent=
+  players[turn].name+" برنده شد!";
+  return;
+ }
+ drawLudo();
+ turn=(turn+1)%4;
+ updateLudo();
+ if(turn!==0){
+  setTimeout(()=>{
+   let dice=Math.floor(Math.random()*6)+1;
+   moveLudo(dice);
+  },1000);
+ }
+}
+</script>
+
   }
 })();
 </script>
