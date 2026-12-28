@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ساخت خانه | GAME ART</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101b2c;color:white;font-family:tahoma;text-align:center}
+header{background:#172d49;padding:18px;color:#75d9ff}
+main{max-width:750px;margin:auto;padding:12px}
+.box{background:#1b304a;border:1px solid #426080;border-radius:14px;padding:14px;margin:12px 0}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.stat{background:#263e59;padding:10px;border-radius:9px}
+button{background:#1388b5;color:white;border:0;border-radius:9px;padding:12px;margin:4px;font-weight:bold}
+.scene{height:300px;background:linear-gradient(#79c6eb 65%,#638e53 65%);position:relative;overflow:hidden;border-radius:12px}
+.sun{position:absolute;top:20px;left:25px;background:#ffe68a;width:45px;height:45px;border-radius:50%}
+.house{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);width:150px;min-height:45px;display:flex;flex-direction:column-reverse}
+.floor{height:35px;background:repeating-linear-gradient(0deg,#a84f2e 0 8px,#d17b4c 8px 16px);border:2px solid #733b29;position:relative}
+.floor:after{content:"";position:absolute;top:5px;left:15px;width:18px;height:20px;background:#76d5ef;box-shadow:35px 0 #76d5ef,70px 0 #76d5ef}
+.road{position:absolute;bottom:0;background:#455361;height:35px;width:100%}
+.actions{display:flex;flex-wrap:wrap;justify-content:center}
+#message{color:#8ce2ff;min-height:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>🏠 ساخت خانه</h1>
+<p>بازی مهندسی GAME ART</p>
+</header>
+<main>
+<div class="box stats">
+<div class="stat">💰 پول: <b id="money">2500</b></div>
+<div class="stat">🧱 آجر: <b id="brick">40</b></div>
+<div class="stat">🪣 سیمان: <b id="cement">30</b></div>
+<div class="stat">🔩 فولاد: <b id="steel">20</b></div>
+<div class="stat">👷 کارگر: <b id="workers">2</b></div>
+</div>
+<div class="box">
+<div class="scene">
+<div class="sun"></div>
+<div class="house" id="house"></div>
+<div class="road"></div>
+</div>
+<h3 id="message">سلام مهندس! خانه‌ات را بساز.</h3>
+</div>
+<div class="box">
+<h3>🛒 فروشگاه مصالح</h3>
+<div class="actions">
+<button onclick="buy('brick')">۲۰ آجر - ۱۲۰ پول</button>
+<button onclick="buy('cement')">۱۰ سیمان - ۱۰۰ پول</button>
+<button onclick="buy('steel')">۱۰ فولاد - ۱۸۰ پول</button>
+<button onclick="hire()">استخدام کارگر - ۳۰۰ پول</button>
+</div>
+</div>
+<div class="box">
+<h3>🏗️ ساخت و ساز</h3>
+<button onclick="build()">ساخت یک طبقه</button>
+<button onclick="sell()">فروش خانه</button>
+<button onclick="newHouse()">زمین جدید</button>
+</div>
+</main>
+<script>
+let money=2500,brick=40,cement=30,steel=20,workers=2,floors=0;
+const el=id=>document.getElementById(id);
+function say(t){el('message').textContent=t}
+function render(){
+['money','brick','cement','steel','workers'].forEach(x=>el(x).textContent=window[x]);
+el('house').innerHTML='';
+for(let i=0;i<floors;i++){
+let f=document.createElement('div');
+f.className='floor';
+el('house').appendChild(f);
+}
+}
+function buy(type){
+let cost={brick:120,cement:100,steel:180}[type];
+if(money<cost)return say('پول کافی نداری!');
+money-=cost;
+if(type==='brick')brick+=20;
+if(type==='cement')cement+=10;
+if(type==='steel')steel+=10;
+say('مصالح خریداری شد!');
+render();
+}
+function hire(){
+if(money<300)return say('پول کافی نیست!');
+money-=300;workers++;
+say('کارگر جدید استخدام شد!');
+render();
+}
+function build(){
+if(brick<10||cement<5||steel<3)return say('آجر، سیمان یا فولاد کافی نیست!');
+brick-=10;cement-=5;steel-=3;
+floors++;
+say('آفرین مهندس! یک طبقه ساخته شد.');
+render();
+}
+function sell(){
+if(floors<2)return say('اول حداقل دو طبقه بساز!');
+let reward=700+floors*260;
+money+=reward;floors=0;
+say('خانه فروخته شد! '+reward+' پول گرفتی.');
+render();
+}
+function newHouse(){floors=0;say('زمین جدید آماده ساخت است!');render()}
+render();
+</script>
+</body>
+</html>
