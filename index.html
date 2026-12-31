@@ -112,10 +112,10 @@ function buyHouseGame() {
     return;
   }
 
-  balance -= 800;
-  localStorage.setItem("artCoins", balance);
-  localStorage.setItem("houseOwned", "yes");
-
+  balance -= 800; 
+localStorage.setItem("artCoins", balance); 
+ coins = balance;
+updateCoins();
   alert("بازی برای همیشه خریداری شد!");
   location.href = "sakht-khane.html";
 }
