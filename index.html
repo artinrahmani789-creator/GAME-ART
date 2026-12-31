@@ -34,6 +34,70 @@ button:active{transform:scale(.96)}
 footer{text-align:center;padding:25px;color:#8caec6}
 </style>
 </head>
+ <!-- GAME ART COIN -->
+<section id="artcoin" style="
+background:#101827;
+color:white;
+padding:20px;
+margin:20px;
+border-radius:18px;
+text-align:center;
+font-family:Arial;
+border:2px solid #38bdf8;">
+
+<h2>🪙 کیف پول ART COIN</h2>
+
+<h1 id="coinBalance">1000</h1>
+<p>ART COIN</p>
+
+<hr>
+
+<h2>🎡 گردونه روزانه</h2>
+<p>هر روز یک جایزه از ۰ تا ۲۰۰ سکه بگیر!</p>
+
+<button onclick="spinArtCoin()" style="
+background:#38bdf8;
+padding:12px 25px;
+border:0;
+border-radius:10px;
+font-weight:bold;">
+چرخاندن گردونه
+</button>
+
+<p id="wheelResult"></p>
+
+</section>
+
+<script>
+let coins = Number(localStorage.getItem("artCoins") || 1000);
+
+function updateCoins(){
+ document.getElementById("coinBalance").textContent = coins;
+ localStorage.setItem("artCoins",coins);
+}
+
+function spinArtCoin(){
+ const today = new Date().toDateString();
+
+ if(localStorage.getItem("lastSpin") === today){
+  document.getElementById("wheelResult").textContent =
+  "امروز گردونه را چرخانده‌ای!";
+  return;
+ }
+
+ let prize = Math.floor(Math.random()*201);
+ coins += prize;
+
+ localStorage.setItem("lastSpin",today);
+
+ document.getElementById("wheelResult").textContent =
+ "تبریک! "+prize+" ART COIN بردی! 🎉";
+
+ updateCoins();
+}
+
+updateCoins();
+</script>
 <body>
 
 <header>
