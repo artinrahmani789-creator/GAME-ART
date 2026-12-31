@@ -97,6 +97,29 @@ function spinArtCoin(){
 }
 
 updateCoins();
+ updateCoins();
+
+function buyHouseGame() {
+  if (localStorage.getItem("houseOwned") === "yes") {
+    location.href = "sakht-khane.html";
+    return;
+  }
+
+  let balance = Number(localStorage.getItem("artCoins") || 0);
+
+  if (balance < 800) {
+    alert("ART COIN کافی نداری!");
+    return;
+  }
+
+  balance -= 800;
+  localStorage.setItem("artCoins", balance);
+  localStorage.setItem("houseOwned", "yes");
+
+  alert("بازی برای همیشه خریداری شد!");
+  location.href = "sakht-khane.html";
+}
+</script>
 </script>
 <body>
 
@@ -124,6 +147,7 @@ updateCoins();
  <div class="game">🏠
 <h3>ساخت خانه</h3>
 <button onclick="location.href='sakht-khane.html'">ورود به بازی 🎮</button>
+ </div>
  </div>
 </div>
 
